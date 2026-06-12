@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Activate Tech Hub | Professional Web Development Kenya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:#ffffff;color:#1a1f2e;overflow-x:hidden;}
+        .navbar{position:fixed;top:0;width:100%;background:rgba(255,255,255,0.98);backdrop-filter:blur(10px);padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,0.05);flex-wrap:wrap;}
+        .logo{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;background-clip:text;color:transparent;}
+        .nav-links{display:flex;gap:2rem;align-items:center;flex-wrap:wrap;}
+        .nav-links a{text-decoration:none;color:#4a5568;font-weight:500;transition:color 0.3s;}
+        .nav-links a:hover{color:#667eea;}
+        .nav-btn{background:linear-gradient(135deg,#667eea,#764ba2);padding:0.5rem 1.2rem;border-radius:30px;color:white !important;}
+        .client-btn{background:transparent;border:2px solid #667eea;color:#667eea;padding:0.5rem 1.2rem;border-radius:30px;cursor:pointer;font-weight:500;}
+        .admin-btn{background:transparent;border:2px solid #ef4444;color:#ef4444;padding:0.5rem 1.2rem;border-radius:30px;cursor:pointer;font-weight:500;}
+        .menu-btn{display:none;font-size:1.5rem;cursor:pointer;}
+        .services-grid,.portfolio-grid,.testimonials-grid,.blog-grid,.faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;max-width:1300px;margin:0 auto;}
+        @media(max-width:768px){.menu-btn{display:block;}.nav-links{display:none;position:absolute;top:70px;left:0;width:100%;background:white;flex-direction:column;padding:2rem;box-shadow:0 10px 20px rgba(0,0,0,0.1);gap:1rem;}.nav-links.active{display:flex;}}
+        .hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;padding:8rem 5% 4rem;background:linear-gradient(135deg,#f5f7fa 0%,#e9eef5 100%);flex-wrap:wrap;}
+        .hero-content{flex:1;min-width:280px;}.hero-image{flex:1;text-align:center;min-width:280px;}
+        .hero-image img{max-width:100%;border-radius:30px;box-shadow:0 20px 40px rgba(0,0,0,0.1);}
+        .hero-content h1{font-size:3rem;margin-bottom:1.5rem;font-weight:800;line-height:1.2;}
+        .hero-content p{font-size:1.1rem;color:#4a5568;margin-bottom:2rem;}
+        .hero-buttons{display:flex;gap:1rem;flex-wrap:wrap;}
+        .btn-primary,.btn-outline{display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 1.5rem;border-radius:40px;text-decoration:none;font-weight:600;transition:all 0.3s;cursor:pointer;border:none;font-size:1rem;}
+        .btn-primary{background:linear-gradient(135deg,#667eea,#764ba2);color:white;}
+        .btn-outline{border:2px solid #667eea;color:#667eea;background:transparent;}
+        .btn-primary:hover,.btn-outline:hover{transform:translateY(-2px);}
+        .services,.about,.contact,.portfolio-section,.testimonials-section,.blog-section,.faq-section{padding:5rem 5%;}
+        .section-header{text-align:center;margin-bottom:3rem;}
+        .section-header h2{font-size:2.5rem;font-weight:700;margin-bottom:1rem;}
+        .section-header p{color:#6c757d;}
+        .service-card,.portfolio-card,.testimonial-card,.blog-card{background:white;border-radius:28px;padding:0;box-shadow:0 5px 20px rgba(0,0,0,0.05);border:1px solid #eef2f6;transition:all 0.3s;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;}
+        .service-card:hover,.portfolio-card:hover,.testimonial-card:hover,.blog-card:hover{transform:translateY(-8px);box-shadow:0 25px 45px rgba(102,126,234,0.15);border-color:#667eea;}
+        .service-img,.portfolio-img,.blog-img{width:100%;height:200px;object-fit:cover;transition:transform 0.4s;}
+        .card-text{padding:1.8rem;}
+        .service-card h3,.portfolio-card h3,.blog-card h3{font-size:1.4rem;margin-bottom:0.8rem;font-weight:700;}
+        .service-card p,.portfolio-card p,.blog-card p{color:#6c757d;line-height:1.5;margin-bottom:1rem;}
+        .service-price{font-weight:700;color:#667eea;margin-top:0.5rem;font-size:1.1rem;border-top:1px dashed #e2e8f0;padding-top:0.8rem;}
+        .whatsapp-btn{display:inline-block;background:#25D366;color:white;padding:0.5rem 1rem;border-radius:30px;text-decoration:none;font-size:0.8rem;margin-top:0.5rem;text-align:center;cursor:pointer;}
+        .stars{color:#ffc107;margin:0.5rem 0;font-size:1.2rem;}
+        .about-container{display:flex;gap:4rem;align-items:center;flex-wrap:wrap;max-width:1200px;margin:0 auto;}
+        .about-content{flex:1;}.stats{display:flex;gap:2rem;margin-top:2rem;}.stat{text-align:center;}.stat-number{font-size:2rem;font-weight:800;color:#667eea;}
+        .contact-container{display:flex;gap:4rem;flex-wrap:wrap;max-width:1200px;margin:0 auto;}
+        .contact-info,.contact-form{flex:1;}
+        .contact-detail{display:flex;align-items:center;gap:1rem;margin:1.5rem 0;}
+        .contact-detail i{width:40px;height:40px;background:linear-gradient(135deg,#667eea20,#764ba220);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#667eea;}
+        .contact-form input,.contact-form textarea{width:100%;padding:1rem;margin-bottom:1rem;border:1px solid #e0e0e0;border-radius:12px;}
+        .footer{background:#1a1f2e;color:white;padding:3rem 5% 1rem;}
+        .footer-content{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;max-width:1200px;margin:0 auto 2rem;}
+        .footer-section h4{margin-bottom:1rem;}.footer-section a{color:#aaa;text-decoration:none;display:block;margin-bottom:0.5rem;transition:color 0.3s;}
+        .footer-section a:hover{color:#667eea;}
+        .social-icons{display:flex;gap:1rem;margin-top:0.5rem;}
+        .social-icons a{font-size:1.5rem;display:inline-block;}
+        .footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid #333;}
+        .whatsapp-float{position:fixed;bottom:100px;left:24px;width:55px;height:55px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:1000;box-shadow:0 4px 12px rgba(37,211,102,0.3);}
+        .whatsapp-float i{font-size:28px;color:white;}
+        .toast{position:fixed;bottom:30px;right:30px;background:#10b981;color:white;padding:1rem 1.5rem;border-radius:12px;z-index:2000;display:none;animation:slideIn 0.3s ease;}
+        @keyframes slideIn{from{transform:translateX(100%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+        .team-section{padding:4rem 5%;background:linear-gradient(135deg,#f8f9ff 0%,#ffffff 100%);}
+        .team-card-single{max-width:500px;margin:0 auto;}
+        .card-inner{background:white;border-radius:32px;padding:2rem;box-shadow:0 20px 40px rgba(0,0,0,0.08);border:1px solid rgba(102,126,234,0.15);text-align:center;}
+        .avatar{width:100px;height:100px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:3rem;color:white;}
+        .expertise-tags{display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;margin:1rem 0;}
+        .tag{background:#f1f5f9;color:#4a5568;padding:0.4rem 1rem;border-radius:30px;font-size:0.75rem;}
+        .contact-buttons{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;}
+        .contact-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.8rem;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.85rem;}
+        .contact-btn.phone{background:linear-gradient(135deg,#667eea,#764ba2);color:white;}
+        .contact-btn.email{background:#f1f5f9;color:#1e293b;}
+        .faq-item{border-bottom:1px solid #eef2f6;padding:1rem 0;cursor:pointer;}
+        .faq-question{display:flex;justify-content:space-between;align-items:center;font-weight:600;}
+        .faq-answer{display:none;padding-top:0.5rem;color:#6c757d;}
+        .faq-item.active .faq-answer{display:block;}
+        
+        /* Modal */
+        .modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:2000;display:none;justify-content:center;align-items:center;}
+        .modal-overlay.active{display:flex;}
+        .modal{background:white;border-radius:32px;padding:2rem;max-width:500px;width:90%;max-height:80vh;overflow-y:auto;position:relative;}
+        .modal .close{position:absolute;top:20px;right:20px;font-size:24px;cursor:pointer;}
+        .modal input,.modal textarea{width:100%;padding:1rem;margin-bottom:1rem;border:1px solid #e0e0e0;border-radius:12px;}
+        .tab-buttons{display:flex;gap:1rem;margin-bottom:1.5rem;}
+        .tab-btn{flex:1;padding:0.8rem;border:none;background:#f0f0f0;border-radius:12px;cursor:pointer;font-weight:600;}
+        .tab-btn.active{background:linear-gradient(135deg,#667eea,#764ba2);color:white;}
+        .tab-pane{display:none;}
+        .tab-pane.active{display:block;}
+        
+        /* Dashboard */
+        .dashboard-container{position:fixed;top:0;left:0;width:100%;height:100%;background:#f8f9ff;z-index:1500;overflow-y:auto;display:none;}
+        .dashboard-container.active{display:block;}
+        .dashboard-header{background:white;padding:1.5rem 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);flex-wrap:wrap;}
+        .dashboard-content{padding:2rem 5%;max-width:1200px;margin:0 auto;}
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem;}
+        .stat-card{background:white;border-radius:20px;padding:1.5rem;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.05);}
+        .project-card{background:white;border-radius:20px;padding:1.5rem;margin-bottom:1rem;box-shadow:0 5px 15px rgba(0,0,0,0.05);}
+        .project-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;}
+        .project-status{padding:0.3rem 0.8rem;border-radius:20px;font-size:0.8rem;font-weight:600;}
+        .status-progress{background:#fef3c7;color:#d97706;}
+        .status-completed{background:#d1fae5;color:#059669;}
+        .status-pending{background:#fee2e2;color:#dc2626;}
+        .progress-bar{background:#e5e7eb;border-radius:10px;height:8px;margin:1rem 0;}
+        .progress-fill{background:linear-gradient(135deg,#667eea,#764ba2);border-radius:10px;height:8px;width:0%;}
+        .back-to-site{background:#6c757d;color:white;border:none;padding:0.5rem 1rem;border-radius:30px;cursor:pointer;}
+        .admin-table{width:100%;border-collapse:collapse;background:white;border-radius:16px;overflow:hidden;}
+        .admin-table th,.admin-table td{padding:1rem;text-align:left;border-bottom:1px solid #eef2f6;}
+        .admin-table th{background:#f8f9fa;}
+        .export-btn{background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:none;padding:0.5rem 1rem;border-radius:8px;cursor:pointer;margin-bottom:1rem;}
+        .activity-log{background:white;border-radius:16px;padding:1rem;margin-top:1rem;max-height:300px;overflow-y:auto;}
+        .activity-item{padding:0.8rem;border-bottom:1px solid #eef2f6;font-size:0.85rem;}
+        .activity-time{color:#667eea;font-size:0.7rem;}
+        
+        /* Chatbot */
+        .chatbot-toggle{position:fixed;bottom:24px;right:24px;width:60px;height:60px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:1000;color:white;font-size:24px;box-shadow:0 4px 15px rgba(0,0,0,0.2);}
+        .chatbot-window{position:fixed;bottom:100px;right:24px;width:380px;height:550px;background:white;border-radius:24px;box-shadow:0 20px 40px rgba(0,0,0,0.2);display:none;flex-direction:column;overflow:hidden;z-index:1001;}
+        .chatbot-window.open{display:flex;}
+        .chatbot-header{background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;}
+        .chatbot-header button{background:transparent;border:none;color:white;font-size:20px;cursor:pointer;}
+        .chatbot-messages{flex:1;overflow-y:auto;padding:16px;background:#f8f9fa;display:flex;flex-direction:column;gap:8px;}
+        .message{max-width:85%;padding:10px 14px;border-radius:18px;font-size:13px;line-height:1.4;}
+        .message.user{background:linear-gradient(135deg,#667eea,#764ba2);color:white;align-self:flex-end;border-bottom-right-radius:4px;}
+        .message.bot{background:white;color:#333;align-self:flex-start;border-bottom-left-radius:4px;border:1px solid #e0e0e0;}
+        .typing-indicator{display:none;align-items:center;gap:4px;padding:10px 14px;background:white;border-radius:18px;width:fit-content;margin:0 16px 8px;border:1px solid #e0e0e0;}
+        .typing-indicator span{width:8px;height:8px;background:#667eea;border-radius:50%;animation:typing 1.4s infinite;}
+        @keyframes typing{0%,60%,100%{transform:translateY(0);opacity:0.5;}30%{transform:translateY(-8px);opacity:1;}}
+        .chatbot-input{padding:16px;background:white;border-top:1px solid #e0e0e0;display:flex;gap:10px;}
+        .chatbot-input input{flex:1;padding:12px;border:1px solid #e0e0e0;border-radius:24px;outline:none;}
+        .chatbot-input button{background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:none;width:44px;border-radius:50%;cursor:pointer;}
+        @media(max-width:550px){.chatbot-window{width:calc(100vw - 48px);right:24px;height:450px;}}
+        .blog-modal-content{max-height:60vh;overflow-y:auto;}
+        .update-form{margin-top:1rem;padding:1rem;background:#f8f9ff;border-radius:16px;}
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="logo">ACTIVATE <span>TECH</span> HUB</div>
+    <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#blog">Blog</a>
+        <a href="#faq">FAQ</a>
+        <a href="#about">About</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+        <button class="client-btn" onclick="openClientModal()"><i class="fas fa-user"></i> Client Portal</button>
+        <button class="admin-btn" onclick="openAdminModal()"><i class="fas fa-lock"></i> Admin</button>
+        <a href="#contact" class="nav-btn">Get Started</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content" data-aos="fade-right">
+        <h1>Transform Your Ideas Into <br>Powerful Digital Solutions</h1>
+        <p>We build modern, secure, responsive websites and custom systems that help businesses grow in Kenya.</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn-primary"><i class="fas fa-comment"></i> Start Project</a>
+            <a href="#services" class="btn-outline"><i class="fas fa-play"></i> Our Services</a>
+        </div>
+    </div>
+    <div class="hero-image" data-aos="fade-left">
+        <img src="usrula-potrait.jpg" alt="Web Developer">
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="services" id="services">
+    <div class="section-header"><h2>Our Services</h2><p>Click any service to get an instant quote on WhatsApp</p></div>
+    <div class="services-grid" id="servicesGrid"></div>
+</section>
+
+<!-- Portfolio Section -->
+<section class="portfolio-section" id="portfolio">
+    <div class="section-header"><h2>Our Recent Work</h2><p>Real projects we've delivered for Kenyan businesses</p></div>
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section" id="testimonials">
+    <div class="section-header"><h2>Client Reviews</h2><p>What our clients say about us</p></div>
+    <div class="testimonials-grid" id="testimonialsGrid"></div>
+</section>
+
+<!-- Blog Section - Opens modal with full content -->
+<section class="blog-section" id="blog">
+    <div class="section-header"><h2>Latest Blog Posts</h2><p>Tips, insights, and news from our team</p></div>
+    <div class="blog-grid" id="blogGrid"></div>
+</section>
+
+<!-- Blog Post Modal -->
+<div class="modal-overlay" id="blogModal">
+    <div class="modal" style="max-width:600px;">
+        <span class="close" onclick="closeBlogModal()">&times;</span>
+        <div id="blogModalContent"></div>
+        <div style="margin-top:1rem;text-align:center;">
+            <button class="btn-primary" onclick="document.getElementById('blogModal').classList.remove('active');document.getElementById('clientModal').classList.add('active')"><i class="fas fa-envelope"></i> Request Similar Service</button>
+        </div>
+    </div>
+</div>
+
+<!-- FAQ Section -->
+<section class="faq-section" id="faq">
+    <div class="section-header"><h2>Frequently Asked Questions</h2><p>Answers to common questions</p></div>
+    <div class="faq-grid" id="faqGrid"></div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+    <div class="about-container">
+        <div class="about-content">
+            <h2>Why Choose Activate Tech Hub?</h2>
+            <p>We're Kenyan developers who understand local business needs. We deliver quality web solutions at fair prices with reliable support.</p>
+            <ul style="margin-top:1rem;margin-left:1.5rem;">
+                <li>✅ Kenyan Owned & Operated</li>
+                <li>✅ 8+ Years Experience</li>
+                <li>✅ Affordable Rates</li>
+                <li>✅ M-Pesa Ready</li>
+                <li>✅ School System Experts</li>
+                <li>✅ Lifetime Support</li>
+            </ul>
+            <div class="stats">
+                <div class="stat"><div class="stat-number">300+</div><div>Projects Completed</div></div>
+                <div class="stat"><div class="stat-number">98%</div><div>Client Satisfaction</div></div>
+                <div class="stat"><div class="stat-number">24/7</div><div>Support Available</div></div>
+            </div>
+        </div>
+        <div class="about-image"><img src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?w=600&h=450&fit=crop" alt="Team"></div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section" id="team">
+    <div class="section-header"><h2>Meet Our Lead Developer</h2><p>Expertise you can trust</p></div>
+    <div class="team-card-single">
+        <div class="card-inner">
+            <div class="avatar"><i class="fas fa-user-circle"></i></div>
+            <h3>Samphi Kimani</h3>
+            <div class="role">Senior Developer</div>
+            <div class="expertise-tags">
+                <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span><span class="tag">M-Pesa API</span><span class="tag">Security Expert</span>
+            </div>
+            <div class="contact-buttons">
+                <a href="tel:0701112499" class="contact-btn phone"><i class="fas fa-phone-alt"></i> 070 111 2499</a>
+                <a href="mailto:samphikimani42@gmail.com" class="contact-btn email"><i class="fas fa-envelope"></i> samphikimani42@gmail.com</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <div class="contact-container">
+        <div class="contact-info">
+            <h3>Let's Work Together</h3>
+            <div class="contact-detail"><i class="fas fa-phone"></i><div><a href="tel:+254701112499">+254 70 111 2499</a></div></div>
+            <div class="contact-detail"><i class="fas fa-envelope"></i><div><a href="mailto:samphikimani42@gmail.com">samphikimani42@gmail.com</a></div></div>
+            <div class="contact-detail"><i class="fab fa-whatsapp"></i><div><a href="https://wa.me/254701112499">Chat on WhatsApp</a></div></div>
+            <div class="contact-detail"><i class="fas fa-map-marker-alt"></i><div>Nairobi, Kenya</div></div>
+        </div>
+        <div class="contact-form">
+            <form action="https://formsubmit.co/samphikimani42@gmail.com" method="POST">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <input type="tel" name="phone" placeholder="Phone Number">
+                <textarea name="message" rows="4" placeholder="Tell us about your project" required></textarea>
+                <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer with Social Media -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section"><h4>Activate Tech Hub</h4><p>Secure web development solutions for modern businesses in Kenya.</p></div>
+        <div class="footer-section"><h4>Quick Links</h4><a href="#home">Home</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#testimonials">Reviews</a><a href="#blog">Blog</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+        <div class="footer-section"><h4>Contact</h4><a href="tel:+254701112499"><i class="fas fa-phone"></i> +254 70 111 2499</a><a href="mailto:samphikimani42@gmail.com"><i class="fas fa-envelope"></i> samphikimani42@gmail.com</a></div>
+        <div class="footer-section"><h4>Follow Us</h4><div class="social-icons"><a href="#" target="_blank"><i class="fab fa-facebook"></i></a><a href="#" target="_blank"><i class="fab fa-instagram"></i></a><a href="#" target="_blank"><i class="fab fa-tiktok"></i></a></div></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 Activate Tech Hub. All rights reserved. | Web Developer in Nairobi, Kenya</p></div>
+</footer>
+
+<a href="https://wa.me/254701112499" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Client Modal -->
+<div class="modal-overlay" id="clientModal">
+    <div class="modal">
+        <span class="close" onclick="closeClientModal()">&times;</span>
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchClientTab('login')">Login</button>
+            <button class="tab-btn" onclick="switchClientTab('register')">Register</button>
+        </div>
+        <div id="clientLoginTab" class="tab-pane active">
+            <h3>Client Login</h3>
+            <input type="email" id="clientEmail" placeholder="Email Address">
+            <input type="password" id="clientPassword" placeholder="Password">
+            <div id="clientLoginError" style="color:#ef4444;display:none;"></div>
+            <button class="btn-primary" onclick="handleClientLogin()" style="width:100%;">Login to Dashboard</button>
+        </div>
+        <div id="clientRegisterTab" class="tab-pane">
+            <h3>Create Account</h3>
+            <input type="text" id="regName" placeholder="Full Name">
+            <input type="email" id="regEmail" placeholder="Email Address">
+            <input type="tel" id="regPhone" placeholder="Phone Number">
+            <input type="password" id="regPassword" placeholder="Create Password">
+            <input type="password" id="regConfirm" placeholder="Confirm Password">
+            <div id="clientRegError" style="color:#ef4444;display:none;"></div>
+            <button class="btn-primary" onclick="handleClientRegister()" style="width:100%;">Create Account</button>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Modal -->
+<div class="modal-overlay" id="adminModal">
+    <div class="modal">
+        <span class="close" onclick="closeAdminModal()">&times;</span>
+        <h3>Administrator Access</h3>
+        <input type="email" id="adminEmailInput" placeholder="Admin Email">
+        <input type="password" id="adminPasswordInput" placeholder="Password">
+        <div id="adminLoginError" style="color:#ef4444;display:none;"></div>
+        <button class="btn-primary" onclick="handleAdminLogin()" style="width:100%;">Login</button>
+    </div>
+</div>
+
+<!-- Client Dashboard -->
+<div class="dashboard-container" id="clientDashboard">
+    <div class="dashboard-header">
+        <div><h2><i class="fas fa-chart-line"></i> Welcome, <span id="clientNameDisplay">Client</span>!</h2><p>Your project dashboard</p></div>
+        <div><button class="back-to-site" onclick="closeClientDashboard()"><i class="fas fa-arrow-left"></i> Back to Website</button></div>
+    </div>
+    <div class="dashboard-content">
+        <div class="stats-grid" id="clientStatsGrid"></div>
+        <h3>Your Active Projects</h3>
+        <div id="clientProjectsList"></div>
+        <div style="margin-top:2rem;background:white;border-radius:20px;padding:1.5rem;">
+            <h3>Invoices & Payments</h3>
+            <div id="clientInvoicesList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Dashboard with Activity Log -->
+<div class="dashboard-container" id="adminDashboard">
+    <div class="dashboard-header">
+        <div><h2><i class="fas fa-chart-line"></i> Admin Dashboard</h2><p>Manage clients, projects, and view all activities</p></div>
+        <div><button class="back-to-site" onclick="closeAdminDashboard()"><i class="fas fa-arrow-left"></i> Back to Website</button></div>
+    </div>
+    <div class="dashboard-content">
+        <div class="stats-grid" id="adminStatsGrid"></div>
+        
+        <h3>User Activity Log</h3>
+        <div class="activity-log" id="activityLog"></div>
+        
+        <h3 style="margin-top:2rem;">Registered Clients</h3>
+        <div style="overflow-x:auto;"><table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Projects</th><th>Registered</th></tr></thead><tbody id="adminClientsList"></tbody></table></div>
+        
+        <h3 style="margin-top:2rem;">Projects & Updates</h3>
+        <div id="adminProjectsList"></div>
+        
+        <h3 style="margin-top:2rem;">Research Data</h3>
+        <button class="export-btn" onclick="exportResearchData()"><i class="fas fa-download"></i> Export CSV</button>
+        <div style="overflow-x:auto; margin-top:1rem;"><table class="admin-table"><thead><tr><th>Project</th><th>Client</th><th>Budget</th><th>Status</th><th>Progress</th><th>Deadline</th><th>Action</th></thead><tbody id="adminResearchData"></tbody>}</div>
+    </div>
+</div>
+
+<!-- Chatbot -->
+<div class="chatbot-toggle" id="chatbotToggle"><i class="fas fa-comment-dots"></i></div>
+<div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header"><h3><i class="fas fa-robot"></i> Activate Assistant</h3><button id="closeChatbot">✕</button></div>
+    <div class="chatbot-messages" id="chatbotMessages"><div class="message bot">👋 Hi! I'm Samphi. Ask me about our services, pricing, location, hours, or say "quote" to get a custom price!</div></div>
+    <div class="typing-indicator" id="typingIndicator"><span></span><span></span><span></span></div>
+    <div class="chatbot-input"><input type="text" id="userInput" placeholder="Type your question..."><button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button></div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:800,once:true});
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('active');}
+
+// ========== DATA STORAGE ==========
+let clients = [];
+let projects = [];
+let activities = [];
+let currentClient = null;
+
+// Load data
+function loadData() {
+    const savedClients = localStorage.getItem('activate_clients');
+    const savedProjects = localStorage.getItem('activate_projects');
+    const savedActivities = localStorage.getItem('activate_activities');
+    
+    if(savedClients) clients = JSON.parse(savedClients);
+    else { clients = [{ id: 1, name: "Demo Client", email: "demo@example.com", phone: "0712345678", password: btoa("demo123"), projects: [1], registered: new Date().toISOString() }]; saveClients(); }
+    
+    if(savedProjects) projects = JSON.parse(savedProjects);
+    else { projects = [{ id: 1, name: "School Management System", clientId: 1, status: "In Progress", progress: 65, budget: 85000, deadline: "2026-04-15", updates: [] }]; saveProjects(); }
+    
+    if(savedActivities) activities = JSON.parse(savedActivities);
+    else activities = [];
+}
+function saveClients() { localStorage.setItem('activate_clients', JSON.stringify(clients)); }
+function saveProjects() { localStorage.setItem('activate_projects', JSON.stringify(projects)); }
+function saveActivities() { localStorage.setItem('activate_activities', JSON.stringify(activities)); }
+
+function logActivity(type, user, details) {
+    activities.unshift({ id: Date.now(), type, user, details, timestamp: new Date().toISOString() });
+    if(activities.length > 100) activities.pop();
+    saveActivities();
+    if(document.getElementById('adminDashboard').classList.contains('active')) updateAdminDashboard();
+}
+
+// ========== SERVICES, PORTFOLIO, TESTIMONIALS, BLOG, FAQ ==========
+const services = [
+    {name:"Website Design & Development",desc:"Fully responsive, SEO-optimized websites.",price:"From KSh 30,000",img:"https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?w=600&h=400&fit=crop",msg:"I need a Website"},
+    {name:"School Management Systems",desc:"Complete system with student registration, fee tracking, exams.",price:"From KSh 80,000",img:"https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?w=600&h=400&fit=crop",msg:"I need a School Management System"},
+    {name:"Business & Company Websites",desc:"Professional corporate sites and portfolios.",price:"From KSh 40,000",img:"https://images.pexels.com/photos/3184417/pexels-photo-3184417.jpeg?w=600&h=400&fit=crop",msg:"I need a Business Website"},
+    {name:"E-commerce Solutions",desc:"Online stores with M-Pesa integration.",price:"From KSh 80,000",img:"https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg?w=600&h=400&fit=crop",msg:"I need an E-commerce website"},
+    {name:"Custom Systems",desc:"Tailored software solutions.",price:"From KSh 50,000",img:"https://images.pexels.com/photos/1181673/pexels-photo-1181673.jpeg?w=600&h=400&fit=crop",msg:"I need a Custom System"},
+    {name:"Website Maintenance",desc:"Backups, security updates, 24/7 support.",price:"From KSh 10,000/month",img:"https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg?w=600&h=400&fit=crop",msg:"I need Website Maintenance"}
+];
+const portfolio = [
+    {name:"School Management System",desc:"Complete school system with M-Pesa.",img:"https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?w=600&h=400&fit=crop",msg:"School Management System"},
+    {name:"Fashion Store E-commerce",desc:"Online clothing store with M-Pesa.",img:"https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg?w=600&h=400&fit=crop",msg:"E-commerce Store"},
+    {name:"Real Estate Website",desc:"Property listing website.",img:"https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?w=600&h=400&fit=crop",msg:"Real Estate Website"},
+    {name:"Restaurant Ordering",desc:"Food delivery system.",img:"https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?w=600&h=400&fit=crop",msg:"Restaurant System"}
+];
+const testimonials = [
+    {name:"Jane Mwangi",role:"School Director",text:"The School Management System has transformed how we run our school!",rating:5},
+    {name:"Peter Ochieng",role:"Business Owner",text:"Professional team, delivered our e-commerce site on time!",rating:5},
+    {name:"Sarah Wanjiku",role:"Startup Founder",text:"Affordable rates and great support. Highly recommend!",rating:5}
+];
+const blogs = [
+    {title:"Why Your Business Needs a Website in 2026",content:"In today's digital age, having a website is no longer optional. Studies show that 85% of consumers search online before making a purchase. A professional website builds credibility, reaches more customers, and works 24/7.",date:"Mar 15, 2026",img:"https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?w=600&h=300&fit=crop",category:"Website Development"},
+    {title:"M-Pesa Integration: A Game Changer for Kenyan E-commerce",content:"Mobile money has revolutionized payments in Kenya. Adding M-Pesa to your online store can increase sales by up to 300%. Our seamless integration includes STK Push, payment confirmation, and automatic receipt generation.",date:"Mar 10, 2026",img:"https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg?w=600&h=300&fit=crop",category:"E-commerce"},
+    {title:"Top 5 Benefits of School Management Systems",content:"School Management Systems save time, reduce paperwork, and improve communication. Features include student registration, fee tracking with M-Pesa, exam management, parent portals, and automated report cards.",date:"Mar 5, 2026",img:"https://images.pexels.com/photos/5212345/pexels-photo-5212345.jpeg?w=600&h=300&fit=crop",category:"School Systems"}
+];
+const faqs = [
+    {q:"How long does it take to build a website?",a:"Basic websites take 1-2 weeks. E-commerce and school systems take 2-4 weeks."},
+    {q:"Do you offer payment plans?",a:"Yes! 50% deposit to start, 50% upon completion."},
+    {q:"Can you integrate M-Pesa?",a:"Absolutely! We specialize in M-Pesa STK Push integration."},
+    {q:"What are your business hours?",a:"Monday to Friday, 8:00 AM - 6:00 PM. We're located in Nairobi, Kenya."}
+];
+
+// Render sections
+const sg=document.getElementById('servicesGrid');
+services.forEach(s=>{let d=document.createElement('div');d.className='service-card';d.onclick=()=>window.open(`https://wa.me/254701112499?text=${encodeURIComponent(s.msg)}`,'_blank');d.innerHTML=`<img class="service-img" src="${s.img}"><div class="card-text"><h3>${s.name}</h3><p>${s.desc}</p><div class="service-price">${s.price}</div><div class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Get Quote</div></div>`;sg.appendChild(d);});
+const pg=document.getElementById('portfolioGrid');
+portfolio.forEach(p=>{let d=document.createElement('div');d.className='portfolio-card';d.onclick=()=>window.open(`https://wa.me/254701112499?text=I'm%20interested%20in%20a%20${encodeURIComponent(p.msg)}`,'_blank');d.innerHTML=`<img class="portfolio-img" src="${p.img}"><div class="card-text"><h3>${p.name}</h3><p>${p.desc}</p><div class="whatsapp-btn"><i class="fab fa-whatsapp"></i> Get Similar</div></div>`;pg.appendChild(d);});
+const tg=document.getElementById('testimonialsGrid');
+testimonials.forEach(t=>{let d=document.createElement('div');d.className='testimonial-card';d.innerHTML=`<div class="card-text"><div class="stars">${'★'.repeat(t.rating)}${'☆'.repeat(5-t.rating)}</div><p>"${t.text}"</p><h4>${t.name}</h4><p style="color:#667eea">${t.role}</p></div>`;tg.appendChild(d);});
+const bg=document.getElementById('blogGrid');
+blogs.forEach((b,idx)=>{let d=document.createElement('div');d.className='blog-card';d.onclick=()=>openBlogPost(idx);d.innerHTML=`<img class="blog-img" src="${b.img}"><div class="card-text"><small style="color:#667eea">${b.date}</small><h3>${b.title}</h3><p>${b.content.substring(0,100)}...</p><div class="whatsapp-btn"><i class="fas fa-book-open"></i> Read Article</div></div>`;bg.appendChild(d);});
+const fg=document.getElementById('faqGrid');
+faqs.forEach(f=>{let d=document.createElement('div');d.className='faq-item';d.innerHTML=`<div class="faq-question"><span>${f.q}</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer">${f.a}</div>`;d.onclick=function(){this.classList.toggle('active');};fg.appendChild(d);});
+
+function openBlogPost(index){
+    const post=blogs[index];
+    const modal=document.getElementById('blogModalContent');
+    modal.innerHTML=`<h2>${post.title}</h2><p style="color:#667eea;margin:0.5rem 0;">${post.date}</p><img src="${post.img}" style="width:100%;border-radius:16px;margin:1rem 0;"><p>${post.content}</p><div style="margin-top:1rem;"><strong>Category:</strong> ${post.category}</div>`;
+    document.getElementById('blogModal').classList.add('active');
+}
+function closeBlogModal(){document.getElementById('blogModal').classList.remove('active');}
+
+// ========== CLIENT FUNCTIONS ==========
+function openClientModal(){document.getElementById('clientModal').classList.add('active');}
+function closeClientModal(){document.getElementById('clientModal').classList.remove('active');}
+function switchClientTab(tab){
+    const loginTab=document.getElementById('clientLoginTab'),regTab=document.getElementById('clientRegisterTab'),btns=document.querySelectorAll('#clientModal .tab-btn');
+    if(tab==='login'){loginTab.classList.add('active');regTab.classList.remove('active');btns[0].classList.add('active');btns[1].classList.remove('active');}
+    else{loginTab.classList.remove('active');regTab.classList.add('active');btns[0].classList.remove('active');btns[1].classList.add('active');}
+}
+function handleClientRegister(){
+    const name=document.getElementById('regName').value,email=document.getElementById('regEmail').value,phone=document.getElementById('regPhone').value,pwd=document.getElementById('regPassword').value,confirm=document.getElementById('regConfirm').value;
+    if(!name||!email||!pwd){showError('clientRegError','Please fill all fields');return;}
+    if(pwd!==confirm){showError('clientRegError','Passwords do not match');return;}
+    if(clients.find(c=>c.email===email)){showError('clientRegError','Email already registered');return;}
+    clients.push({id:clients.length+1,name,email,phone,password:btoa(pwd),projects:[],registered:new Date().toISOString()});saveClients();
+    logActivity('REGISTRATION', email, `New client registered: ${name}`);
+    showToast('Registration successful! Please login.');
+    switchClientTab('login');
+}
+function handleClientLogin(){
+    const email=document.getElementById('clientEmail').value,pwd=document.getElementById('clientPassword').value;
+    const client=clients.find(c=>c.email===email&&atob(c.password)===pwd);
+    if(client){currentClient=client;closeClientModal();showClientDashboard();logActivity('LOGIN', email, `Client logged in`);showToast(`Welcome ${client.name}!`);}
+    else{showError('clientLoginError','Invalid email or password');}
+}
+function showClientDashboard(){
+    const clientProjects=projects.filter(p=>p.clientId===currentClient.id);
+    document.getElementById('clientNameDisplay').innerText=currentClient.name;
+    document.getElementById('clientStatsGrid').innerHTML=`<div class="stat-card"><div class="stat-number">${clientProjects.length}</div><div>Active Projects</div></div><div class="stat-card"><div class="stat-number">${clientProjects.filter(p=>p.status==='Completed').length}</div><div>Completed</div></div><div class="stat-card"><div class="stat-number">${clientProjects.filter(p=>p.status==='In Progress').length}</div><div>In Progress</div></div><div class="stat-card"><div class="stat-number">${clientProjects.reduce((s,p)=>s+(p.progress||0),0)/clientProjects.length||0}%</div><div>Avg Progress</div></div>`;
+    let projectsHtml='';
+    clientProjects.forEach(p=>{const statusClass=p.status==='In Progress'?'status-progress':(p.status==='Completed'?'status-completed':'status-pending');projectsHtml+=`<div class="project-card"><div class="project-header"><h3>${p.name}</h3><span class="project-status ${statusClass}">${p.status}</span></div><p>Budget: KSh ${p.budget.toLocaleString()} | Deadline: ${new Date(p.deadline).toLocaleDateString()}</p><div class="progress-bar"><div class="progress-fill" style="width:${p.progress}%"></div></div><p>${p.progress}% Complete</p>${p.updates ? `<div style="margin-top:0.5rem;font-size:0.8rem;color:#666;"><i class="fas fa-history"></i> Latest: ${p.updates[p.updates.length-1] || 'No updates yet'}</div>` : ''}</div>`;});
+    if(clientProjects.length===0)projectsHtml='<div class="project-card"><p>No active projects. Contact us to get started!</p><button class="btn-primary" onclick="window.open(\'https://wa.me/254701112499\',\'_blank\')">Request a Project</button></div>';
+    document.getElementById('clientProjectsList').innerHTML=projectsHtml;
+    let invoicesHtml='';clientProjects.forEach(p=>{invoicesHtml+=`<div style="padding:0.8rem;border-bottom:1px solid #eee;display:flex;justify-content:space-between;"><span>${p.name}</span><span>KSh ${p.budget.toLocaleString()}</span><span style="color:${p.status==='Completed'?'#059669':'#d97706'}">${p.status==='Completed'?'Paid':'Pending'}</span></div>`;});
+    document.getElementById('clientInvoicesList').innerHTML=invoicesHtml||'<p>No invoices yet</p>';
+    document.getElementById('clientDashboard').classList.add('active');
+}
+function closeClientDashboard(){document.getElementById('clientDashboard').classList.remove('active');}
+
+// ========== ADMIN FUNCTIONS ==========
+function openAdminModal(){document.getElementById('adminModal').classList.add('active');}
+function closeAdminModal(){document.getElementById('adminModal').classList.remove('active');}
+function handleAdminLogin(){
+    const email=document.getElementById('adminEmailInput').value,pwd=document.getElementById('adminPasswordInput').value;
+    if(email==='admin@activatetech.com'&&pwd==='Admin@2026!'){closeAdminModal();showAdminDashboard();logActivity('ADMIN_LOGIN', 'admin', 'Admin logged in');showToast('Admin access granted');}
+    else{document.getElementById('adminLoginError').innerText='Invalid credentials';document.getElementById('adminLoginError').style.display='block';setTimeout(()=>document.getElementById('adminLoginError').style.display='none',3000);}
+}
+function showAdminDashboard(){
+    const totalRevenue=projects.reduce((s,p)=>s+p.budget,0);
+    document.getElementById('adminStatsGrid').innerHTML=`<div class="stat-card"><div class="stat-number">${clients.length}</div><div>Total Clients</div></div><div class="stat-card"><div class="stat-number">${projects.length}</div><div>Total Projects</div></div><div class="stat-card"><div class="stat-number">KSh ${totalRevenue.toLocaleString()}</div><div>Total Revenue</div></div><div class="stat-card"><div class="stat-number">${projects.filter(p=>p.status==='Completed').length}</div><div>Completed</div></div>`;
+    
+    let activityHtml='';activities.slice(0,20).forEach(a=>{activityHtml+=`<div class="activity-item"><span class="activity-time">${new Date(a.timestamp).toLocaleString()}</span> - <strong>${a.type}</strong>: ${a.user} - ${a.details}</div>`;});
+    document.getElementById('activityLog').innerHTML=activityHtml||'<div class="activity-item">No activities recorded yet</div>';
+    
+    let clientsHtml='';clients.forEach(c=>{clientsHtml+=`<tr><td>${c.name}</td><td>${c.email}</td><td>${c.phone||'N/A'}</td><td>${c.projects.length}</td><td>${new Date(c.registered).toLocaleDateString()}</td></tr>`;});
+    document.getElementById('adminClientsList').innerHTML=clientsHtml||'<tr><td colspan="5">No clients</td></tr>';
+    
+    let projectsHtml='';projects.forEach(p=>{const clientName=clients.find(c=>c.id===p.clientId)?.name||'Unassigned';projectsHtml+=`<div class="project-card"><div class="project-header"><h3>${p.name}</h3><span class="project-status status-progress">${p.status}</span></div><p>Client: ${clientName} | Budget: KSh ${p.budget.toLocaleString()} | Progress: ${p.progress}%</p><div class="progress-bar"><div class="progress-fill" style="width:${p.progress}%"></div></div><div class="update-form"><input type="text" id="updateMsg_${p.id}" placeholder="Add progress update..."><button onclick="addProjectUpdate(${p.id})">Add Update</button><button onclick="updateProgress(${p.id})" style="margin-left:0.5rem;">Update Progress %</button><input type="number" id="progressVal_${p.id}" placeholder="0-100" style="width:80px;"></div></div>`;});
+    document.getElementById('adminProjectsList').innerHTML=projectsHtml;
+    
+    let researchHtml='';projects.forEach(p=>{const clientName=clients.find(c=>c.id===p.clientId)?.name||'Unassigned';researchHtml+=`<tr><td>${p.name}</td><td>${clientName}</td><td>KSh ${p.budget.toLocaleString()}</td><td>${p.status}</td><td><div class="progress-bar" style="width:100px;"><div class="progress-fill" style="width:${p.progress}%"></div></div> ${p.progress}%</td><td>${new Date(p.deadline).toLocaleDateString()}</td><td><button onclick="updateProjectStatus(${p.id})">Update Status</button></td></tr>`;});
+    document.getElementById('adminResearchData').innerHTML=researchHtml||'<tr><td colspan="7">No projects</td></tr>';
+    document.getElementById('adminDashboard').classList.add('active');
+}
+function addProjectUpdate(projectId){const msg=document.getElementById(`updateMsg_${projectId}`).value;if(msg){const project=projects.find(p=>p.id===projectId);if(project){if(!project.updates)project.updates=[];project.updates.push(`${new Date().toLocaleString()}: ${msg}`);saveProjects();logActivity('PROJECT_UPDATE', 'admin', `Added update to ${project.name}`);showToast('Update added!');document.getElementById(`updateMsg_${projectId}`).value='';updateAdminDashboard();}}}
+function updateProgress(projectId){const val=document.getElementById(`progressVal_${projectId}`).value;if(val>=0&&val<=100){const project=projects.find(p=>p.id===projectId);if(project){project.progress=parseInt(val);if(project.progress===100)project.status='Completed';saveProjects();logActivity('PROGRESS_UPDATE', 'admin', `Updated ${project.name} progress to ${val}%`);showToast('Progress updated!');updateAdminDashboard();}}}
+function updateProjectStatus(projectId){const newStatus=prompt('Enter new status (In Progress/Completed/Pending):');if(newStatus){const project=projects.find(p=>p.id===projectId);if(project){project.status=newStatus;saveProjects();logActivity('STATUS_UPDATE', 'admin', `Updated ${project.name} status to ${newStatus}`);showToast('Status updated!');updateAdminDashboard();}}}
+function updateAdminDashboard(){if(document.getElementById('adminDashboard').classList.contains('active'))showAdminDashboard();}
+function closeAdminDashboard(){document.getElementById('adminDashboard').classList.remove('active');}
+function exportResearchData(){
+    let csv="Activity Log\nTimestamp,Type,User,Details\n";activities.forEach(a=>{csv+=`${a.timestamp},${a.type},${a.user},${a.details}\n`;});
+    csv+="\nClients\nName,Email,Phone,Projects,Registered\n";clients.forEach(c=>{csv+=`${c.name},${c.email},${c.phone||''},${c.projects.length},${c.registered}\n`;});
+    csv+="\nProjects\nName,Client,Budget,Status,Progress,Deadline\n";projects.forEach(p=>{const cn=clients.find(c=>c.id===p.clientId)?.name||'Unassigned';csv+=`${p.name},${cn},${p.budget},${p.status},${p.progress},${p.deadline}\n`;});
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`research-${new Date().toISOString().split('T')[0]}.csv`;a.click();showToast('Data exported!');
+}
+
+// ========== CHATBOT WITH FULL INFO ==========
+let waitingForQuote=false,quoteData={name:'',phone:'',interest:''};
+function sendQuoteToWhatsApp(data){
+    const msg = `NEW QUOTE REQUEST!%0A%0AName: ${encodeURIComponent(data.name)}%0APhone: ${encodeURIComponent(data.phone)}%0AInterest: ${encodeURIComponent(data.interest)}%0A%0AFrom Activate Tech Hub Website Chatbot`;
+    window.open(`https://wa.me/254701112499?text=${msg}`, '_blank');
+    logActivity('QUOTE_REQUEST', data.name || 'Anonymous', `Quote requested for: ${data.interest} | Phone: ${data.phone}`);
+}
+function getBotResponse(message){
+    const msg = message.toLowerCase().trim();
+    
+    // Company Info
+    if(msg.match(/company|about|who are you|what is activate|tell me about/)){
+        return "⚡ **Activate Tech Hub** is a Kenyan-owned web development company based in Nairobi, Kenya.\n\n📅 Founded: 2020\n🎯 Mission: Deliver affordable, reliable, innovative web solutions for Kenyan businesses\n👥 Led by Samphi Kimani, Senior Fullstack Developer\n🏆 100+ successful projects delivered with 98% client satisfaction";
+    }
+    
+    // Services
+    if(msg.match(/services|offer|what services|what do you do/)){
+        return "🚀 **Our Services:**\n\n1. **Website Design** - KSh 30,000 - 80,000\n2. **School Management Systems** - KSh 80,000 - 150,000\n3. **Business Websites** - KSh 40,000 - 70,000\n4. **E-commerce + M-Pesa** - KSh 80,000 - 150,000\n5. **Custom Systems** - From KSh 50,000\n6. **Website Maintenance** - KSh 5,000 - 15,000/month\n\nWhich one interests you? Say 'quote' for a custom price!";
+    }
+    
+    // Pricing
+    if(msg.match(/price|cost|how much|pricing|rates/)){
+        return "💰 **Pricing Guide:**\n\n• Website Design: KSh 30,000 - 80,000\n• School Systems: KSh 80,000 - 150,000\n• Business Websites: KSh 40,000 - 70,000\n• E-commerce: KSh 80,000 - 150,000\n• Custom Systems: From KSh 50,000\n• Maintenance: KSh 5,000 - 15,000/month\n\n💳 Payment: 50% deposit, 50% upon completion\n\nSay 'quote' for a custom quote!";
+    }
+    
+    // Hours & Location
+    if(msg.match(/hours|time|open|location|where|address/)){
+        return "📍 **Activate Tech Hub**\n\n📅 **Business Hours:** Monday - Friday, 8:00 AM - 6:00 PM\n📍 **Location:** Nairobi, Kenya\n📞 **Phone:** 070 111 2499\n✉️ **Email:** samphikimani42@gmail.com\n💬 **WhatsApp:** wa.me/254701112499\n\nFeel free to visit or call during business hours!";
+    }
+    
+    // Contact
+    if(msg.match(/contact|reach|call|phone|email|whatsapp/)){
+        return "📞 **Contact Us:**\n\n📱 Phone: 070 111 2499\n✉️ Email: samphikimani42@gmail.com\n💬 WhatsApp: wa.me/254701112499\n📍 Location: Nairobi, Kenya\n\n⏰ Business Hours: Monday-Friday, 8am-6pm\n\nResponse within 2 hours!";
+    }
+    
+    // Quote
+    if(msg.match(/quote|estimate|proposal|how much for/)){
+        waitingForQuote = true;
+        return "🎯 Great! Let me get your details to send you a custom quote.\n\nWhat's your name?";
+    }
+    
+    // Greetings
+    if(msg.match(/hi|hello|hey|greetings/)){
+        return "👋 Hello! Welcome to Activate Tech Hub. I'm Samphi.\n\n💡 **What can I help with?**\n• Company Information\n• Services & Pricing\n• Business Hours (8am-6pm)\n• Location & Contact\n• Custom Quotes (say 'quote')\n\nWhat would you like to know?";
+    }
+    
+    return "💡 I'm here to help! You can ask me about:\n\n• Company Information\n• Our Services & Pricing\n• Business Hours (8am-6pm)\n• Location (Nairobi)\n• Contact Details\n• Custom Quotes (just say 'quote')\n\nWhat would you like to know?";
+}
+
+// Chatbot DOM
+document.addEventListener('DOMContentLoaded',function(){
+    loadData();
+    const ct=document.getElementById('chatbotToggle'),cw=document.getElementById('chatbotWindow'),cc=document.getElementById('closeChatbot'),cm=document.getElementById('chatbotMessages'),ui=document.getElementById('userInput'),sb=document.getElementById('sendChatBtn'),ti=document.getElementById('typingIndicator');
+    function addMsg(s,t){let d=document.createElement('div');d.className=`message ${s}`;d.innerHTML=t.replace(/\n/g,'<br>');cm.appendChild(d);cm.scrollTop=cm.scrollHeight;}
+    function sendMsg(){
+        let m=ui.value.trim();if(!m)return;
+        addMsg('user',m);ui.value='';ti.style.display='flex';
+        setTimeout(()=>{ti.style.display='none';
+            if(waitingForQuote){
+                if(!quoteData.name){quoteData.name=m;addMsg('bot',`Thanks ${quoteData.name}! Share your phone number:`);}
+                else if(!quoteData.phone){quoteData.phone=m;sendQuoteToWhatsApp(quoteData);waitingForQuote=false;addMsg('bot',`✅ Perfect ${quoteData.name}! I've sent your quote request to our team. You'll receive it on WhatsApp shortly!\n\nAnything else I can help with?`);setTimeout(()=>{quoteData={name:'',phone:'',interest:''};},1000);}
+            }else{
+                let response=getBotResponse(m);
+                addMsg('bot',response);
+            }
+        },600);
+    }
+    ct.onclick=()=>{cw.classList.add('open');ct.style.display='none';};
+    cc.onclick=()=>{cw.classList.remove('open');ct.style.display='flex';};
+    sb.onclick=sendMsg;ui.onkeypress=(e)=>{if(e.key==='Enter')sendMsg();};
+});
+
+function showError(el,msg){const e=document.getElementById(el);if(e){e.innerText=msg;e.style.display='block';setTimeout(()=>e.style.display='none',3000);}}
+function showToast(msg){const t=document.createElement('div');t.className='toast';t.innerHTML=msg;t.style.display='block';document.body.appendChild(t);setTimeout(()=>t.remove(),3000);}
+</script>
+</body>
+</html>

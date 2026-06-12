@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activate Tech Hub | Digital Solutions Kenya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg2: #f8f9ff;
+            --bg3: #0f0f1a;
+            --text: #1a1a2e;
+            --text2: #5a5a7a;
+            --text3: #a0a0b8;
+            --accent: #6366f1;
+            --accent2: #8b5cf6;
+            --green: #10b981;
+            --red: #ef4444;
+            --blue: #3b82f6;
+            --orange: #f59e0b;
+            --card: #ffffff;
+            --border: #e8e8f0;
+            --border2: #2a2a3a;
+            --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --gradient2: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            --gradient3: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+        /* Navbar */
+        .navbar{position:fixed;top:0;width:100%;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);padding:1rem 5%;display:flex;justify-content:space-between;align-items:center;z-index:1000;box-shadow:0 1px 10px rgba(0,0,0,0.05);transition:var(--transition)}
+        .navbar.scrolled{box-shadow:0 4px 20px rgba(0,0,0,0.1)}
+        .logo{font-size:1.4rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.5px}
+        .nav-links{display:flex;gap:1.5rem;align-items:center;list-style:none}
+        .nav-links a{text-decoration:none;color:var(--text2);font-weight:500;font-size:0.85rem;transition:var(--transition);position:relative}
+        .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);transition:var(--transition)}
+        .nav-links a:hover{color:var(--accent)}
+        .nav-links a:hover::after{width:100%}
+        .nav-cta{background:var(--gradient);color:#fff!important;padding:0.6rem 1.4rem;border-radius:30px;font-weight:600}
+        .nav-cta::after{display:none!important}
+        .menu-btn{display:none;font-size:1.5rem;cursor:pointer;background:none;border:none;color:var(--text)}
+
+        /* Hero */
+        .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 0%,#f0f0ff 0%,#ffffff 60%);padding:120px 5% 80px;position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(99,102,241,0.03) 0%,transparent 70%);animation:rotate 30s linear infinite}
+        @keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        .hero-content{position:relative;z-index:1;max-width:800px}
+        .hero-badge{display:inline-block;background:rgba(99,102,241,0.1);color:var(--accent);padding:0.5rem 1.2rem;border-radius:30px;font-size:0.75rem;font-weight:700;letter-spacing:2px;margin-bottom:1.5rem;text-transform:uppercase;border:1px solid rgba(99,102,241,0.2)}
+        .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;line-height:1.15;margin-bottom:1.5rem;letter-spacing:-1px}
+        .gradient-text{background:linear-gradient(135deg,#1a1a2e 0%,#6366f1 50%,#8b5cf6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .hero p{font-size:1.1rem;color:var(--text2);max-width:600px;margin:0 auto 2rem;line-height:1.7}
+        .hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+        .btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.9rem 2rem;border-radius:50px;text-decoration:none;font-weight:600;transition:var(--transition);border:none;cursor:pointer;font-size:0.9rem;letter-spacing:0.3px}
+        .btn-primary{background:var(--gradient);color:#fff;box-shadow:0 4px 15px rgba(99,102,241,0.3)}
+        .btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+        .btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(99,102,241,0.4)}
+        .btn-outline:hover{background:var(--accent);color:#fff}
+
+        /* Sections */
+        section{padding:6rem 5%}
+        .section-label{display:inline-block;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:0.8rem}
+        .section-title{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;margin-bottom:1rem;letter-spacing:-0.5px}
+        .section-subtitle{color:var(--text2);max-width:550px;font-size:1rem;line-height:1.7}
+        .container{max-width:1200px;margin:0 auto}
+        .text-center{text-align:center}
+        .mx-auto{margin-left:auto;margin-right:auto}
+
+        /* Cards */
+        .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+        .card{background:var(--card);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);transition:var(--transition);position:relative;overflow:hidden}
+        .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--accent)}
+        .card-icon{width:55px;height:55px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.2rem}
+        .card h3{font-size:1.2rem;margin-bottom:0.6rem;font-weight:700}
+        .card p{color:var(--text2);font-size:0.9rem;line-height:1.6}
+
+        /* Niche Sections */
+        .niche-section{padding:5rem 5%}
+        .niche-section:nth-child(even){background:var(--bg2)}
+        .niche-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+
+        /* Stats */
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2rem;text-align:center}
+        .stat-number{font-size:3rem;font-weight:900;line-height:1}
+        .stat-label{font-size:0.85rem;color:var(--text2);margin-top:0.5rem;font-weight:500}
+        .stat-number.gradient-text{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+        /* Contact */
+        .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+        .contact-card{display:flex;align-items:center;gap:1rem;padding:1.3rem 1.5rem;background:var(--card);border-radius:var(--radius);text-decoration:none;color:var(--text);border:1px solid var(--border);transition:var(--transition)}
+        .contact-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow)}
+        .contact-card i{font-size:1.3rem;color:var(--accent);width:40px;text-align:center}
+        .contact-card span{font-weight:500;font-size:0.9rem}
+
+        /* Skills */
+        .skills-cloud{display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center}
+        .skill-pill{background:var(--bg2);border:1px solid var(--border);padding:0.6rem 1.2rem;border-radius:30px;font-size:0.8rem;font-weight:600;color:var(--text2);transition:var(--transition);cursor:default}
+        .skill-pill:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+
+        /* Dark section */
+        .dark-section{background:var(--bg3);color:#fff}
+        .dark-section .section-title{color:#fff}
+        .dark-section .section-subtitle{color:var(--text3)}
+        .dark-section .stat-label{color:var(--text3)}
+
+        /* Footer */
+        footer{background:var(--bg3);color:#fff;padding:3rem 5% 1.5rem;text-align:center}
+        footer p{color:var(--text3);font-size:0.85rem}
+        footer .social-links{display:flex;gap:1rem;justify-content:center;margin:1rem 0}
+        footer .social-links a{color:var(--text3);font-size:1.2rem;transition:var(--transition)}
+        footer .social-links a:hover{color:var(--accent)}
+
+        /* Project cards */
+        .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
+        .project-card{background:var(--card);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);transition:var(--transition)}
+        .project-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--accent)}
+        .project-badge{display:inline-block;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem}
+        .badge-dev{background:rgba(99,102,241,0.1);color:var(--accent)}
+        .project-card h3{font-size:1.3rem;margin-bottom:0.5rem;font-weight:700}
+        .project-card p{color:var(--text2);font-size:0.9rem;margin-bottom:1rem}
+        .tech-stack{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.2rem}
+        .tech-tag{background:var(--bg2);padding:0.3rem 0.7rem;border-radius:15px;font-size:0.7rem;color:var(--text2);font-weight:500}
+
+        /* Quote block */
+        .quote-block{background:var(--bg2);border-left:4px solid var(--accent);padding:2rem;border-radius:0 var(--radius) var(--radius) 0;font-size:1.2rem;font-style:italic;color:var(--text2);max-width:700px;margin:2rem auto}
+        .quote-author{font-size:0.85rem;color:var(--accent);font-weight:700;font-style:normal;margin-top:1rem}
+
+        /* Mobile */
+        @media(max-width:768px){
+            .nav-links{display:none;position:absolute;top:70px;left:0;width:100%;background:#fff;flex-direction:column;padding:1.5rem;box-shadow:0 10px 20px rgba(0,0,0,0.1);gap:0.8rem}
+            .nav-links.active{display:flex}
+            .menu-btn{display:block}
+            .hero{padding:100px 5% 60px}
+            .hero h1{font-size:2rem}
+            .cards-grid,.project-grid{grid-template-columns:1fr}
+            .stats-grid{grid-template-columns:repeat(2,1fr)}
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="logo">ACTIVATE TECH HUB</div>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#software">Software</a>
+        <a href="#security">Security</a>
+        <a href="#data">Data</a>
+        <a href="#design">Design</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-badge">Activate Tech Hub</div>
+        <h1 class="gradient-text">Digital Solutions<br>Built for Business Growth</h1>
+        <p>Software Development • Cybersecurity • Data Analysis • Graphic Design — one hub, every digital solution your business needs to scale.</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary"><i class="fas fa-rocket"></i> Start a Project</a>
+            <a href="#projects" class="btn btn-outline"><i class="fas fa-folder-open"></i> View Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section>
+    <div class="container">
+        <div class="stats-grid">
+            <div><div class="stat-number gradient-text">4</div><div class="stat-label">Core Niches</div></div>
+            <div><div class="stat-number gradient-text">20+</div><div class="stat-label">Services</div></div>
+            <div><div class="stat-number gradient-text">3</div><div class="stat-label">Active Products</div></div>
+            <div><div class="stat-number gradient-text">100%</div><div class="stat-label">Client Focus</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Software Development -->
+<section id="software" class="niche-section">
+    <div class="container">
+        <div class="text-center" style="margin-bottom:3rem;">
+            <div class="section-label">Core Service</div>
+            <h2 class="section-title">Software Development</h2>
+            <p class="section-subtitle mx-auto">Custom business systems, web applications, and automation solutions built to solve real operational challenges.</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon" style="background:rgba(99,102,241,0.1);color:var(--accent)"><i class="fas fa-store"></i></div>
+                <h3>POS Systems</h3><p>Retail management with inventory tracking, sales analytics, receipt generation, and customer management.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(99,102,241,0.1);color:var(--accent)"><i class="fas fa-building"></i></div>
+                <h3>Rental Management</h3><p>Property platforms with tenant records, rent collection, maintenance requests, and financial reporting.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(99,102,241,0.1);color:var(--accent)"><i class="fas fa-shopping-cart"></i></div>
+                <h3>E-Commerce Platforms</h3><p>Online stores with secure payments, inventory sync, order management, and customer engagement.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(99,102,241,0.1);color:var(--accent)"><i class="fas fa-cogs"></i></div>
+                <h3>Custom Software</h3><p>Tailored applications built around unique business workflows and operational requirements.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(99,102,241,0.1);color:var(--accent)"><i class="fas fa-globe"></i></div>
+                <h3>Business Websites</h3><p>Professional, responsive websites optimized for performance, SEO, and conversion.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(99,102,241,0.1);color:var(--accent)"><i class="fas fa-sync-alt"></i></div>
+                <h3>Automation</h3><p>Replace manual processes with efficient, scalable digital workflows that save time and money.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cybersecurity -->
+<section id="security" class="niche-section" style="background:var(--bg2);">
+    <div class="container">
+        <div class="text-center" style="margin-bottom:3rem;">
+            <div class="section-label">Protection</div>
+            <h2 class="section-title">Cybersecurity</h2>
+            <p class="section-subtitle mx-auto">Protect your business from threats before they happen — audits, monitoring, hardening, and recovery.</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon" style="background:rgba(239,68,68,0.1);color:var(--red)"><i class="fas fa-search"></i></div>
+                <h3>Security Audits</h3><p>Complete vulnerability assessment with CVSS scoring and actionable fix recommendations.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(239,68,68,0.1);color:var(--red)"><i class="fas fa-shield-halved"></i></div>
+                <h3>Threat Monitoring</h3><p>Real-time detection of brute force attacks, malware, intrusions, and suspicious activity.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(239,68,68,0.1);color:var(--red)"><i class="fas fa-lock"></i></div>
+                <h3>System Hardening</h3><p>Firewall configuration, access control, SSH security, and security best practices implementation.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(239,68,68,0.1);color:var(--red)"><i class="fas fa-cloud-upload-alt"></i></div>
+                <h3>Backup & Recovery</h3><p>Automated backup systems with ransomware protection and quick disaster recovery.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(239,68,68,0.1);color:var(--red)"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Staff Training</h3><p>Phishing simulations and security awareness training for your entire team.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(239,68,68,0.1);color:var(--red)"><i class="fas fa-clipboard-check"></i></div>
+                <h3>Compliance</h3><p>Kenya Data Protection Act, PCI-DSS, and industry security standards compliance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Data Analysis -->
+<section id="data" class="niche-section">
+    <div class="container">
+        <div class="text-center" style="margin-bottom:3rem;">
+            <div class="section-label">Insights</div>
+            <h2 class="section-title">Data Analysis</h2>
+            <p class="section-subtitle mx-auto">Turn raw data into business intelligence — dashboards, predictions, and automated reports.</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon" style="background:rgba(16,185,129,0.1);color:var(--green)"><i class="fas fa-chart-bar"></i></div>
+                <h3>Business Dashboards</h3><p>Real-time visual dashboards showing KPIs, revenue trends, and performance metrics.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(16,185,129,0.1);color:var(--green)"><i class="fas fa-brain"></i></div>
+                <h3>Predictive Analytics</h3><p>ML-powered forecasting for sales, customer behavior, and anomaly detection.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(16,185,129,0.1);color:var(--green)"><i class="fas fa-broom"></i></div>
+                <h3>Data Cleaning</h3><p>Remove duplicates, fix errors, standardize formats for accurate analysis.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(16,185,129,0.1);color:var(--green)"><i class="fas fa-robot"></i></div>
+                <h3>Automated Reports</h3><p>Scheduled reports generated and delivered automatically — daily, weekly, monthly.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(16,185,129,0.1);color:var(--green)"><i class="fas fa-chart-pie"></i></div>
+                <h3>Data Visualization</h3><p>Charts, graphs, and interactive visuals that tell your data story clearly.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(16,185,129,0.1);color:var(--green)"><i class="fas fa-lightbulb"></i></div>
+                <h3>Business Intelligence</h3><p>Deep analysis revealing opportunities, risks, and actionable growth strategies.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Graphic Design -->
+<section id="design" class="niche-section" style="background:var(--bg2);">
+    <div class="container">
+        <div class="text-center" style="margin-bottom:3rem;">
+            <div class="section-label">Creative</div>
+            <h2 class="section-title">Graphic Design</h2>
+            <p class="section-subtitle mx-auto">Brand identity, marketing materials, and visual communication that makes your business stand out.</p>
+        </div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon" style="background:rgba(245,158,11,0.1);color:var(--orange)"><i class="fas fa-fingerprint"></i></div>
+                <h3>Brand Identity</h3><p>Logos, color palettes, typography, and complete brand guidelines.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(245,158,11,0.1);color:var(--orange)"><i class="fas fa-print"></i></div>
+                <h3>Print Design</h3><p>Business cards, flyers, posters, brochures, and banners.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(245,158,11,0.1);color:var(--orange)"><i class="fas fa-hashtag"></i></div>
+                <h3>Social Media Graphics</h3><p>Engaging visuals for Instagram, Facebook, LinkedIn, and TikTok.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(245,158,11,0.1);color:var(--orange)"><i class="fas fa-desktop"></i></div>
+                <h3>UI/UX Design</h3><p>User interface design for websites, apps, and software dashboards.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(245,158,11,0.1);color:var(--orange)"><i class="fas fa-bullhorn"></i></div>
+                <h3>Marketing Materials</h3><p>Email templates, pitch decks, presentations, and promotional content.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background:rgba(245,158,11,0.1);color:var(--orange)"><i class="fas fa-box"></i></div>
+                <h3>Packaging Design</h3><p>Labels, packaging, and retail-ready product presentation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+    <div class="container">
+        <div class="text-center" style="margin-bottom:3rem;">
+            <div class="section-label">Portfolio</div>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle mx-auto">Real systems built for real business needs. More coming soon.</p>
+        </div>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="project-badge badge-dev">In Development</div>
+                <h3><i class="fas fa-store" style="color:var(--accent);margin-right:0.5rem;"></i>POS System</h3>
+                <p>Complete retail management platform with inventory tracking, sales analytics, receipt generation, and customer management — built for Kenyan businesses.</p>
+                <div class="tech-stack"><span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span><span class="tech-tag">JavaScript</span><span class="tech-tag">M-Pesa API</span></div>
+                <a href="#" class="btn btn-outline" style="font-size:0.8rem;padding:0.5rem 1.2rem;">Demo Coming Soon</a>
+            </div>
+            <div class="project-card">
+                <div class="project-badge badge-dev">In Development</div>
+                <h3><i class="fas fa-building" style="color:var(--accent);margin-right:0.5rem;"></i>Rental Management</h3>
+                <p>Property management solution with tenant tracking, automated rent collection, maintenance requests, and comprehensive financial reporting.</p>
+                <div class="tech-stack"><span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span><span class="tech-tag">JavaScript</span><span class="tech-tag">REST API</span></div>
+                <a href="#" class="btn btn-outline" style="font-size:0.8rem;padding:0.5rem 1.2rem;">Demo Coming Soon</a>
+            </div>
+            <div class="project-card">
+                <div class="project-badge badge-dev">In Development</div>
+                <h3><i class="fas fa-shopping-cart" style="color:var(--accent);margin-right:0.5rem;"></i>E-Commerce Platform</h3>
+                <p>Scalable online store with secure payment integration, inventory synchronization, order management, and customer engagement tools.</p>
+                <div class="tech-stack"><span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span><span class="tech-tag">JavaScript</span><span class="tech-tag">M-Pesa API</span></div>
+                <a href="#" class="btn btn-outline" style="font-size:0.8rem;padding:0.5rem 1.2rem;">Demo Coming Soon</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Founder -->
+<section style="background:var(--bg2);">
+    <div class="container" style="max-width:700px;text-align:center;">
+        <div class="section-label">Founder</div>
+        <h2 class="section-title">Samphi Kimani</h2>
+        <p style="color:var(--accent);font-weight:600;margin-bottom:1rem;">Software Engineer | Digital Solutions Architect</p>
+        <div style="width:90px;height:90px;background:var(--gradient);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2.2rem;color:#fff;font-weight:800;">SK</div>
+        <p style="color:var(--text2);line-height:1.8;">I help businesses digitize, automate, and secure their operations through custom software, data insights, and creative design. From POS systems to cybersecurity audits, every solution is built with your business growth in mind.</p>
+        <div class="skills-cloud" style="margin-top:2rem;">
+            <span class="skill-pill">PHP</span><span class="skill-pill">JavaScript</span><span class="skill-pill">Python</span><span class="skill-pill">MySQL</span><span class="skill-pill">Node.js</span><span class="skill-pill">React</span><span class="skill-pill">Linux</span><span class="skill-pill">Docker</span><span class="skill-pill">Cybersecurity</span><span class="skill-pill">Data Analysis</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">UI/UX</span><span class="skill-pill">Graphic Design</span><span class="skill-pill">M-Pesa API</span><span class="skill-pill">Business Automation</span>
+        </div>
+    </div>
+</section>
+
+<!-- Vision -->
+<section>
+    <div class="container">
+        <div class="quote-block">
+            "To become a leading African technology company building software products that empower businesses through automation, innovation, and digital transformation."
+            <div class="quote-author">— Activate Tech Hub</div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="dark-section">
+    <div class="container">
+        <div class="text-center" style="margin-bottom:3rem;">
+            <div class="section-label">Get In Touch</div>
+            <h2 class="section-title">Let's Build Something Great</h2>
+            <p class="section-subtitle mx-auto" style="color:var(--text3);">Ready to transform your business? Reach out today.</p>
+        </div>
+        <div class="contact-grid">
+            <a href="tel:+254701112499" class="contact-card" style="background:var(--bg3);border-color:var(--border2);">
+                <i class="fas fa-phone"></i><span>+254 701 112 499</span>
+            </a>
+            <a href="mailto:samphikimani42@gmail.com" class="contact-card" style="background:var(--bg3);border-color:var(--border2);">
+                <i class="fas fa-envelope"></i><span>samphikimani42@gmail.com</span>
+            </a>
+            <div class="contact-card" style="background:var(--bg3);border-color:var(--border2);">
+                <i class="fas fa-location-dot"></i><span>Nairobi, Kenya</span>
+            </div>
+            <a href="https://wa.me/254701112499" target="_blank" class="contact-card" style="background:var(--bg3);border-color:var(--border2);">
+                <i class="fab fa-whatsapp"></i><span>Chat on WhatsApp</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="social-links">
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+    </div>
+    <p style="margin-bottom:0.3rem;">&copy; 2026 Activate Tech Hub. All rights reserved.</p>
+    <p>Software Development • Cybersecurity • Data Analysis • Graphic Design</p>
+    <p style="margin-top:0.5rem;">Dominion Labs • Nairobi, Kenya</p>
+</footer>
+
+<script>
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('active');}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t){t.scrollIntoView({behavior:'smooth'});document.getElementById('navLinks').classList.remove('active');}});});
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);});
+</script>
+</body>
+</html>
